@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ivy's Kitchen | Authentic Vietnamese Restaurant — Vancouver, BC</title>
+  <meta name="description" content="Ivy's Kitchen serves authentic Vietnamese food on Main St, Vancouver. Pho, fresh spring rolls, lemongrass chicken, and more. Open daily 10:30 AM – 9 PM. Dine-in, takeout & delivery.">
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="Ivy's Kitchen Vietnamese Restaurant">
+  <meta property="og:description" content="Authentic Vietnamese food in the heart of Main St, Vancouver. Handcrafted broths, fresh ingredients, open daily.">
+  <meta property="og:type"        content="restaurant">
+  <meta property="og:locale"      content="en_CA">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Ivy's Kitchen Vietnamese Restaurant",
+    "description": "Authentic Vietnamese restaurant on Main St, Vancouver serving pho, fresh rolls, vermicelli, and rice dishes.",
+    "url": "",
+    "telephone": "(604) 873-3345",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "4598 Main St",
+      "addressLocality": "Vancouver",
+      "addressRegion": "BC",
+      "postalCode": "V5V 3R5",
+      "addressCountry": "CA"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 49.2434391,
+      "longitude": -123.1011704
+    },
+    "openingHours": "Mo-Su 10:30-21:00",
+    "servesCuisine": "Vietnamese",
+    "priceRange": "$",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.5",
+      "reviewCount": "397"
+    },
+    "hasMap": "https://maps.google.com/?q=4598+Main+St,+Vancouver,+BC+V5V+3R5"
+  }
+  </script>
+
+  <!-- Favicon (inline SVG lotus bowl) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🍜</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+
+<!-- Nav sentinel (IntersectionObserver target) -->
+<div id="nav-sentinel" style="position:absolute;top:0;height:1px;width:100%;pointer-events:none;" aria-hidden="true"></div>
+
+<!-- ================================================
+     NAVIGATION
+     ================================================ -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav__inner">
+
+    <!-- Logo -->
+    <a href="#hero" class="nav__logo" aria-label="Ivy's Kitchen — home">
+      <span class="nav__logo-ivy">Ivy's Kitchen</span>
+      <span class="nav__logo-rest">Vietnamese Restaurant</span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="nav__links" role="list">
+      <li><a href="#about"        class="nav__link">Our Story</a></li>
+      <li><a href="#menu"         class="nav__link">Menu</a></li>
+      <li><a href="#specials"     class="nav__link">Favourites</a></li>
+      <li><a href="#testimonials" class="nav__link">Reviews</a></li>
+      <li><a href="#location"     class="nav__link">Find Us</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="nav__actions">
+      <a href="#order" class="btn btn--primary" style="display:none;" id="nav-order-btn">Order Now</a>
+      <button
+        id="hamburger"
+        class="nav__hamburger"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile menu overlay -->
+<div id="mobile-menu" class="nav__mobile" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <nav aria-label="Mobile navigation">
+    <ul role="list" style="display:flex;flex-direction:column;align-items:center;gap:2rem;list-style:none;">
+      <li><a href="#about"        class="nav__mobile-link">Our Story</a></li>
+      <li><a href="#menu"         class="nav__mobile-link">Menu</a></li>
+      <li><a href="#specials"     class="nav__mobile-link">Favourites</a></li>
+      <li><a href="#testimonials" class="nav__mobile-link">Reviews</a></li>
+      <li><a href="#location"     class="nav__mobile-link">Find Us</a></li>
+    </ul>
+  </nav>
+  <a href="#order" class="btn btn--primary nav__mobile-cta" style="margin-top:1rem;">Order Now</a>
+</div>
+
+<main>
+
+<!-- ================================================
+     HERO
+     ================================================ -->
+<section id="hero" class="hero" aria-label="Hero">
+
+  <!-- Background photo + gradient overlay -->
+  <div class="hero__bg" aria-hidden="true"></div>
+
+  <!-- Diamond tile texture -->
+  <div class="hero__pattern" aria-hidden="true"></div>
+
+  <!-- Decorative lotus SVG -->
+  <svg class="hero__lotus" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="100" cy="130" rx="50" ry="20" stroke="white" stroke-width="1.5"/>
+    <path d="M100 110 C80 90 60 70 100 40 C140 70 120 90 100 110Z" stroke="white" stroke-width="1.5" fill="none"/>
+    <path d="M100 110 C70 85 40 60 75 30 C85 60 95 85 100 110Z" stroke="white" stroke-width="1.5" fill="none"/>
+    <path d="M100 110 C130 85 160 60 125 30 C115 60 105 85 100 110Z" stroke="white" stroke-width="1.5" fill="none"/>
+    <path d="M100 110 C55 95 30 70 55 45 C70 65 88 90 100 110Z" stroke="white" stroke-width="1.5" fill="none"/>
+    <path d="M100 110 C145 95 170 70 145 45 C130 65 112 90 100 110Z" stroke="white" stroke-width="1.5" fill="none"/>
+    <line x1="100" y1="110" x2="100" y2="150" stroke="white" stroke-width="1.5"/>
+    <circle cx="100" cy="110" r="6" stroke="white" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <!-- Steam wisps -->
+  <div class="hero__steam" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- Content -->
+  <div class="hero__content">
+    <div class="hero__inner">
+
+      <span class="hero__eyebrow">Authentic Vietnamese Food &nbsp;·&nbsp; Main St, Vancouver BC</span>
+
+      <h1 class="hero__title">
+        Pho, <em>Love</em>,<br>
+        and Everything<br>
+        In Between.
+      </h1>
+
+      <p class="hero__sub">
+        Handcrafted broths simmered for hours, the freshest herbs, and flavours
+        straight from Vietnam. We're here every day — come as you are.
+      </p>
+
+      <div class="hero__ctas">
+        <a href="#menu" class="btn btn--primary">
+          <!-- Bowl icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M2 12c0 5.52 4.48 10 10 10s10-4.48 10-10"/><path d="M12 2v2M8 3.5l1 1.73M16 3.5l-1 1.73"/></svg>
+          View Our Menu
+        </a>
+        <a href="https://www.ubereats.com" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+          Order on Uber Eats
+          <!-- Arrow icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="hero__badges" aria-label="Quick facts">
+        <span class="hero__badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          4.5 · 397 Reviews
+        </span>
+        <span class="hero__badge">$10 – $20</span>
+        <span class="hero__badge">Open Daily 10:30 AM – 9 PM</span>
+        <span class="hero__badge">4598 Main St, Vancouver</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="hero__scroll" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    Scroll
+  </div>
+
+</section>
+
+
+<!-- ================================================
+     ABOUT
+     ================================================ -->
+<section id="about" class="about section" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about__grid">
+
+      <!-- Left: copy -->
+      <div class="about__content">
+        <span class="eyebrow">Our Story</span>
+        <h2 id="about-heading" class="section-heading about__heading reveal">
+          A Little Corner of<br>Vietnam on Main Street
+        </h2>
+        <p class="about__text reveal">
+          Ivy's Kitchen was born from a simple idea: share the food we grew up
+          loving with the neighbourhood we call home. Every bowl of pho starts
+          with a broth simmered for hours. Every spring roll is hand-rolled fresh
+          that morning. Nothing is rushed, and nothing is frozen.
+        </p>
+        <p class="about__text reveal">
+          We've been feeding Vancouver families, couples on dates, solo diners
+          with a good book, and everyone in between for over fifteen years.
+          We're proud to be a welcoming space for all — LGBTQ+ friendly,
+          family-friendly, and always casual.
+        </p>
+
+        <!-- Attribute badges -->
+        <div class="about__badges" data-stagger>
+          <span class="about__badge about__badge--jade reveal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Family Friendly
+          </span>
+          <span class="about__badge about__badge--saffron reveal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            LGBTQ+ Safe Space
+          </span>
+          <span class="about__badge about__badge--jade reveal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Open Every Day
+          </span>
+          <span class="about__badge about__badge--chili reveal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Wheelchair Accessible
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: photo collage -->
+      <div class="about__photos reveal">
+        <div class="about__photo">
+          <img
+            src="images/restaurant-interior.jpg"
+            alt="Warm, inviting interior of Ivy's Kitchen restaurant"
+            loading="lazy"
+            width="800" height="600"
+          >
+        </div>
+        <div class="about__photo">
+          <img
+            src="images/spring-rolls.jpg"
+            alt="Fresh Vietnamese spring rolls with herbs"
+            loading="lazy"
+            width="800" height="600"
+          >
+        </div>
+        <div class="about__photo">
+          <img
+            src="images/vietnamese-coffee.jpg"
+            alt="Vietnamese iced coffee with condensed milk"
+            loading="lazy"
+            width="800" height="600"
+          >
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================
+     EXPERIENCE / SOCIAL PROOF
+     ================================================ -->
+<section id="experience" class="experience section" aria-labelledby="experience-heading">
+  <div class="container">
+
+    <header class="experience__header">
+      <span class="eyebrow" style="color:var(--color-saffron-light)">By the Numbers</span>
+      <h2 id="experience-heading" class="section-heading section-heading--light reveal">
+        Loved by Vancouver<br>for Over 15 Years
+      </h2>
+    </header>
+
+    <div class="experience__grid" data-stagger>
+      <div class="experience__stat reveal">
+        <div class="experience__number">
+          <span data-count="4.5" data-decimals="1" data-suffix="★">4.5★</span>
+        </div>
+        <p class="experience__label">Average Rating</p>
+      </div>
+      <div class="experience__stat reveal">
+        <div class="experience__number">
+          <span data-count="397" data-suffix="+">397+</span>
+        </div>
+        <p class="experience__label">Happy Reviews</p>
+      </div>
+      <div class="experience__stat reveal">
+        <div class="experience__number">
+          <span data-count="15" data-suffix="+">15+</span>
+        </div>
+        <p class="experience__label">Years of Warmth</p>
+      </div>
+    </div>
+
+    <!-- Service options strip -->
+    <div class="experience__services" data-stagger aria-label="Service options">
+      <span class="experience__service reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        Dine-In
+      </span>
+      <span class="experience__service reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Takeout
+      </span>
+      <span class="experience__service reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Online Ordering
+      </span>
+      <span class="experience__service reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        Breakfast &amp; Lunch &amp; Dinner
+      </span>
+      <span class="experience__service reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Credit &amp; Debit &amp; Tap
+      </span>
+      <span class="experience__service reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Free Parking
+      </span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================
+     MENU
+     ================================================ -->
+<section id="menu" class="menu-section" aria-labelledby="menu-heading">
+  <div class="container">
+
+    <header class="menu-section__header">
+      <span class="eyebrow">Full Menu</span>
+      <h2 id="menu-heading" class="section-heading reveal">
+        Something for Everyone
+      </h2>
+      <p class="section-sub reveal" style="margin-inline:auto;margin-top:1rem;">
+        Explore our full menu — from steaming pho bowls to fresh spring rolls,
+        lemongrass rice dishes, and sweet Vietnamese coffee.
+      </p>
+    </header>
+
+    <!-- Mobile select fallback -->
+    <div class="menu__select-wrap">
+      <label for="menu-select" class="eyebrow" style="margin-bottom:.5rem;">Browse Category</label>
+      <select id="menu-select" class="menu__select" aria-label="Select menu category">
+        <option value="seasonal">Season Special</option>
+        <option value="appetizers">Appetizers</option>
+        <option value="skewers">Skewers</option>
+        <option value="pho">Pho Noodle</option>
+        <option value="specials-house">House Specials</option>
+        <option value="vermicelli">Vermicelli Bowl</option>
+        <option value="rice">Rice Dishes</option>
+        <option value="sides">Side Orders</option>
+        <option value="vegetarian">Vegetarian</option>
+        <option value="drinks">Drinks</option>
+        <option value="desserts">Desserts</option>
+        <option value="combo">Combo</option>
+      </select>
+    </div>
+
+    <!-- Desktop / tablet tab bar -->
+    <div class="menu__tabs-wrap">
+      <div class="menu__tabs" role="tablist" aria-label="Menu categories">
+        <button class="menu__tab menu__tab--special" role="tab" aria-selected="false" data-tab="seasonal"      aria-controls="panel-seasonal">Season Special</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="appetizers"    aria-controls="panel-appetizers">Appetizers</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="skewers"       aria-controls="panel-skewers">Skewers</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="pho"           aria-controls="panel-pho">Pho Noodle</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="specials-house" aria-controls="panel-specials-house">House Specials</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="vermicelli"    aria-controls="panel-vermicelli">Vermicelli Bowl</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="rice"          aria-controls="panel-rice">Rice Dishes</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="sides"         aria-controls="panel-sides">Side Orders</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="vegetarian"    aria-controls="panel-vegetarian">Vegetarian</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="drinks"        aria-controls="panel-drinks">Drinks</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="desserts"      aria-controls="panel-desserts">Desserts</button>
+        <button class="menu__tab"                    role="tab" aria-selected="false" data-tab="combo"         aria-controls="panel-combo">Combo</button>
+      </div>
+    </div>
+
+    <!-- ── Season Special ── -->
+    <div id="panel-seasonal" class="menu__panel" role="tabpanel" aria-labelledby="tab-seasonal" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card dish-card--special reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Bún Bò Huế</h3>
+            <span class="dish-card__price">$15</span>
+          </div>
+          <p class="dish-card__desc">The iconic spicy lemongrass &amp; shrimp paste beef noodle soup from Huế — bold, aromatic, and deeply satisfying.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Popular</span>
+            <span class="tag tag--spicy">Spicy</span>
+            <span class="tag tag--special">Chef's Pick</span>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--special reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Shrimp Papaya Salad</h3>
+            <span class="dish-card__price">$13</span>
+          </div>
+          <p class="dish-card__desc">Crisp green papaya with juicy grilled shrimp, fresh herbs, toasted peanuts, and a tangy fish sauce dressing.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--new">Seasonal</span>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--special reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Beef Short Ribs Special</h3>
+            <span class="dish-card__price">$18</span>
+          </div>
+          <p class="dish-card__desc">Fall-off-the-bone braised beef short ribs served over jasmine rice with house pickled vegetables and dipping sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--special">Chef's Pick</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Appetizers ── -->
+    <div id="panel-appetizers" class="menu__panel" role="tabpanel" aria-labelledby="tab-appetizers" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Gỏi Cuốn — Fresh Salad Rolls</h3>
+            <span class="dish-card__price">$8</span>
+          </div>
+          <p class="dish-card__desc">Two hand-rolled rice paper rolls filled with shrimp, pork, rice vermicelli, lettuce, and fresh mint. Served with hoisin peanut sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Popular</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Chả Giò — Fried Spring Rolls</h3>
+            <span class="dish-card__price">$9</span>
+          </div>
+          <p class="dish-card__desc">Crispy golden spring rolls filled with seasoned pork, glass noodles, and wood-ear mushroom. Served with nước chấm dipping sauce.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Wonton Soup &amp; Spring Roll</h3>
+            <span class="dish-card__price">$11</span>
+          </div>
+          <p class="dish-card__desc">Silky wontons in a clear ginger-pork broth, served alongside one crispy spring roll.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Shrimp Papaya Salad</h3>
+            <span class="dish-card__price">$12</span>
+          </div>
+          <p class="dish-card__desc">Green papaya, grilled shrimp, fresh herbs, toasted peanuts, and tangy fish sauce dressing — light and refreshing.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Vegetarian Spring Rolls <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$8</span>
+          </div>
+          <p class="dish-card__desc">Crispy spring rolls filled with tofu, glass noodles, shredded cabbage, and carrots. Served with sweet chili sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Skewers ── -->
+    <div id="panel-skewers" class="menu__panel" role="tabpanel" aria-labelledby="tab-skewers" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Chicken Satay</h3>
+            <span class="dish-card__price">$12</span>
+          </div>
+          <p class="dish-card__desc">Tender chicken skewers marinated in lemongrass, garlic, and spices, grilled over charcoal. Served with peanut dipping sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Popular</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Beef Lemongrass Skewers</h3>
+            <span class="dish-card__price">$14</span>
+          </div>
+          <p class="dish-card__desc">Minced beef wrapped around lemongrass stalks, fragrant with kaffir lime, chili, and galangal. Served with rice paper and fresh herbs.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Pork Char Siu Skewers</h3>
+            <span class="dish-card__price">$13</span>
+          </div>
+          <p class="dish-card__desc">Glazed pork skewers with a hint of five-spice and honey, charred at the edges and impossibly juicy in the middle.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Tofu &amp; Mushroom Skewers <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$11</span>
+          </div>
+          <p class="dish-card__desc">Firm tofu and king oyster mushrooms marinated in lemongrass and tamari, grilled until golden. Served with herb dipping sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Pho Noodle ── -->
+    <div id="panel-pho" class="menu__panel" role="tabpanel" aria-labelledby="tab-pho" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Phở Gà — Chicken Pho</h3>
+            <span class="dish-card__price">$14</span>
+          </div>
+          <p class="dish-card__desc">Clear, golden chicken broth with flat rice noodles, poached chicken, bean sprouts, Thai basil, lime, and hoisin on the side.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Popular</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Phở Sườn Bò — Beef Rib Pho</h3>
+            <span class="dish-card__price">$16</span>
+          </div>
+          <p class="dish-card__desc">Deep, slow-simmered beef bone broth with braised beef short ribs, rice noodles, and the classic pho herb platter.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Popular</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Phở Tái Sườn — Back Ribs &amp; Rare Beef</h3>
+            <span class="dish-card__price">$16</span>
+          </div>
+          <p class="dish-card__desc">Our signature beef bone broth with tender back ribs and thinly sliced rare beef that cooks gently in the steaming soup.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Satay Noodle Soup</h3>
+            <span class="dish-card__price">$15</span>
+          </div>
+          <p class="dish-card__desc">Rich, nutty satay broth with rice noodles, sliced beef or chicken, and a generous swirl of chili oil. Warming and complex.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--spicy">Spicy</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Bún Riêu — Crab Tomato Noodle Soup</h3>
+            <span class="dish-card__price">$15</span>
+          </div>
+          <p class="dish-card__desc">Tangy tomato-based broth with crab paste dumplings, tofu, shrimp, and thin rice vermicelli. A beloved Central Vietnamese classic.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Chicken Noodle Soup</h3>
+            <span class="dish-card__price">$13</span>
+          </div>
+          <p class="dish-card__desc">Comforting clear broth with egg noodles, tender chicken pieces, bok choy, and crispy shallots.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── House Specials ── -->
+    <div id="panel-specials-house" class="menu__panel" role="tabpanel" aria-labelledby="tab-specials-house" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Lemongrass Chicken on Rice</h3>
+            <span class="dish-card__price">$15</span>
+          </div>
+          <p class="dish-card__desc">Marinated chicken thighs chargrilled with lemongrass, chili, and fish sauce over fragrant jasmine rice with a side salad.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Popular</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Beef Short Ribs on Rice</h3>
+            <span class="dish-card__price">$18</span>
+          </div>
+          <p class="dish-card__desc">Braised beef short ribs over steamed jasmine rice, garnished with house-pickled daikon and a rich caramelized sauce.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Shake Beef Tenderloin with Macaroni</h3>
+            <span class="dish-card__price">$17</span>
+          </div>
+          <p class="dish-card__desc">Wok-tossed cubed beef tenderloin "shaken" with garlic butter and black pepper, served over macaroni pasta — a beloved Vietnamese-French fusion classic.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Bánh Mì — Vietnamese Sandwich</h3>
+            <span class="dish-card__price">$10</span>
+          </div>
+          <p class="dish-card__desc">Crispy baguette stuffed with your choice of grilled meats, house pâté, pickled daikon and carrot, jalapeño, cucumber, and cilantro.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Vermicelli Bowl ── -->
+    <div id="panel-vermicelli" class="menu__panel" role="tabpanel" aria-labelledby="tab-vermicelli" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Lemongrass Chicken Vermicelli</h3>
+            <span class="dish-card__price">$14</span>
+          </div>
+          <p class="dish-card__desc">Rice vermicelli topped with chargrilled lemongrass chicken, lettuce, bean sprouts, cucumber, crushed peanuts, and nước chấm.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Popular</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Grilled Pork &amp; Spring Roll Vermicelli</h3>
+            <span class="dish-card__price">$14</span>
+          </div>
+          <p class="dish-card__desc">A classic bún combo — sliced grilled pork and a crispy spring roll over cool rice vermicelli with fresh herbs and fish sauce dressing.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Shrimp Vermicelli Bowl</h3>
+            <span class="dish-card__price">$15</span>
+          </div>
+          <p class="dish-card__desc">Plump grilled shrimp over cold vermicelli, with shredded lettuce, mint, pickled vegetables, and a bright citrus fish sauce.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Vegetarian Vermicelli <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$12</span>
+          </div>
+          <p class="dish-card__desc">Tofu, lemongrass-glazed mushrooms, and crispy spring rolls over rice vermicelli with herbs and a tangy vegetarian dipping sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Rice Dishes ── -->
+    <div id="panel-rice" class="menu__panel" role="tabpanel" aria-labelledby="tab-rice" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Lemongrass Chicken on Rice</h3>
+            <span class="dish-card__price">$15</span>
+          </div>
+          <p class="dish-card__desc">Chargrilled lemongrass chicken thighs over jasmine rice with house salad and sweet chili sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Popular</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Beef Short Ribs on Rice</h3>
+            <span class="dish-card__price">$18</span>
+          </div>
+          <p class="dish-card__desc">Slow-braised beef short ribs over fragrant jasmine rice with pickled vegetables and a glossy caramelized sauce.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Grilled Pork Chop on Rice</h3>
+            <span class="dish-card__price">$14</span>
+          </div>
+          <p class="dish-card__desc">Vietnamese-style marinated pork chop, grilled until caramelized, served with steamed rice, cucumber, tomato, and fish sauce.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Tofu &amp; Vegetables on Rice <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$12</span>
+          </div>
+          <p class="dish-card__desc">Pan-fried tofu and stir-fried seasonal vegetables in a light ginger-soy glaze over jasmine rice.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Side Orders ── -->
+    <div id="panel-sides" class="menu__panel" role="tabpanel" aria-labelledby="tab-sides" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Dipping Sauce</h3>
+            <span class="dish-card__price">$2</span>
+          </div>
+          <p class="dish-card__desc">Our house nước chấm — fish sauce, lime, sugar, garlic, and chili — the perfect Vietnamese condiment.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Steamed Jasmine Rice</h3>
+            <span class="dish-card__price">$3</span>
+          </div>
+          <p class="dish-card__desc">A bowl of perfectly steamed jasmine rice.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Extra Broth</h3>
+            <span class="dish-card__price">$3</span>
+          </div>
+          <p class="dish-card__desc">An extra ladle of our rich pho broth — simmered for hours, pure gold.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Bean Sprouts &amp; Herb Platter</h3>
+            <span class="dish-card__price">$3</span>
+          </div>
+          <p class="dish-card__desc">Fresh bean sprouts, Thai basil, sawtooth herb, lime wedges, and sliced chili — the traditional pho condiment plate.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Fried Tofu <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$5</span>
+          </div>
+          <p class="dish-card__desc">Golden crispy tofu squares, light inside, served with a ginger dipping sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Vegetarian ── -->
+    <div id="panel-vegetarian" class="menu__panel" role="tabpanel" aria-labelledby="tab-vegetarian" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Vegetarian Spring Rolls <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$8</span>
+          </div>
+          <p class="dish-card__desc">Crispy rolls filled with tofu, glass noodles, shredded vegetables, and mushroom. Served with sweet chili sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Vegetarian Pho <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$13</span>
+          </div>
+          <p class="dish-card__desc">A fragrant vegetable broth scented with star anise and ginger, with flat rice noodles, tofu, mushrooms, and the full herb platter.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Vegetarian Vermicelli Bowl <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$12</span>
+          </div>
+          <p class="dish-card__desc">Lemongrass-glazed tofu and mushrooms over cool rice vermicelli with cucumber, mint, and a plant-based dipping sauce.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Tofu Lemongrass on Rice <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$12</span>
+          </div>
+          <p class="dish-card__desc">Firm tofu wok-tossed with lemongrass, garlic, and chili over jasmine rice — fragrant and satisfying.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+        <article class="dish-card dish-card--veg reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Vegetable Fried Rice <span style="color:var(--color-jade);font-size:.85em">(V)</span></h3>
+            <span class="dish-card__price">$11</span>
+          </div>
+          <p class="dish-card__desc">Wok-tossed jasmine rice with egg, seasonal vegetables, soy sauce, and sesame oil. Simple and delicious.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--veg">Vegetarian</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Drinks ── -->
+    <div id="panel-drinks" class="menu__panel" role="tabpanel" aria-labelledby="tab-drinks" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Cà Phê Sữa Đá — Vietnamese Iced Coffee</h3>
+            <span class="dish-card__price">$5</span>
+          </div>
+          <p class="dish-card__desc">Strong drip coffee brewed through a Vietnamese phin filter over sweetened condensed milk and ice. Impossibly good.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Popular</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Trà Tắc — Kumquat Tea</h3>
+            <span class="dish-card__price">$4</span>
+          </div>
+          <p class="dish-card__desc">Refreshing iced tea with fresh kumquat, a dash of salt, and a squeeze of lime — sweet, sour, and thirst-quenching.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Lipton Plum Sour &amp; Lemon Iced Tea</h3>
+            <span class="dish-card__price">$4</span>
+          </div>
+          <p class="dish-card__desc">Cold-brewed Lipton tea with pickled plum, lemon juice, and a touch of sugar. A beloved house specialty.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Thai Iced Tea</h3>
+            <span class="dish-card__price">$5</span>
+          </div>
+          <p class="dish-card__desc">Boldly spiced orange tea blended with sweetened condensed milk over ice — creamy and warming.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Fresh Lemonade</h3>
+            <span class="dish-card__price">$4</span>
+          </div>
+          <p class="dish-card__desc">House-made lemonade with fresh mint and a hint of ginger.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Soft Drinks</h3>
+            <span class="dish-card__price">$3</span>
+          </div>
+          <p class="dish-card__desc">Coke, Diet Coke, Sprite, Ginger Ale.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Desserts ── -->
+    <div id="panel-desserts" class="menu__panel" role="tabpanel" aria-labelledby="tab-desserts" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Chè Ba Màu — Three Colour Dessert</h3>
+            <span class="dish-card__price">$6</span>
+          </div>
+          <p class="dish-card__desc">A beautiful layered dessert with red bean, pandan jelly, and mung bean paste topped with sweetened coconut cream over crushed ice.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Mango Sticky Rice</h3>
+            <span class="dish-card__price">$7</span>
+          </div>
+          <p class="dish-card__desc">Sweet glutinous rice with fresh mango slices and a warm coconut cream drizzle. A Southeast Asian classic done beautifully.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Coconut Tapioca Pudding</h3>
+            <span class="dish-card__price">$6</span>
+          </div>
+          <p class="dish-card__desc">Silky tapioca pearls in rich coconut milk with a pandan leaf infusion — light, fragrant, and gently sweet.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── Combo ── -->
+    <div id="panel-combo" class="menu__panel" role="tabpanel" aria-labelledby="tab-combo" hidden>
+      <div class="menu__grid" data-stagger>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Pho + Spring Roll Combo</h3>
+            <span class="dish-card__price">$19</span>
+          </div>
+          <p class="dish-card__desc">Your choice of pho (chicken or beef) paired with two crispy spring rolls. A satisfying combination to start and finish.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Best Value</span>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Rice Dish + Soup Combo</h3>
+            <span class="dish-card__price">$18</span>
+          </div>
+          <p class="dish-card__desc">Any rice dish with a cup of wonton soup. Pick your protein and enjoy a balanced, comforting meal.</p>
+          <div class="dish-card__tags"></div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="dish-card__header">
+            <h3 class="dish-card__name">Family Feast — 4 People</h3>
+            <span class="dish-card__price">$58</span>
+          </div>
+          <p class="dish-card__desc">Two large pho bowls, one plate of spring rolls, one lemongrass chicken on rice, and a dessert to share. Perfect for a family lunch or dinner.</p>
+          <div class="dish-card__tags">
+            <span class="tag tag--popular">Best Value</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================
+     FEATURED / POPULAR DISHES
+     ================================================ -->
+<section id="specials" class="specials section" aria-labelledby="specials-heading">
+  <div class="container">
+
+    <header class="specials__header">
+      <span class="eyebrow">Fan Favourites</span>
+      <h2 id="specials-heading" class="section-heading reveal">The Dishes They Come Back For</h2>
+      <p class="section-sub reveal">
+        Over 397 reviewers have spoken. These are the dishes that keep our
+        regulars coming through the door week after week.
+      </p>
+    </header>
+
+    <div class="specials__scroll-wrap">
+      <div class="specials__grid" data-stagger>
+
+        <!-- Card 1: Bun Bo Hue -->
+        <article class="special-card reveal">
+          <img
+            class="special-card__img"
+            src="images/bun-bo-hue.jpg"
+            alt="Steaming bowl of Bun Bo Hue — spicy lemongrass beef noodle soup"
+            loading="lazy"
+            width="600" height="400"
+          >
+          <div class="special-card__body">
+            <div class="special-card__header">
+              <h3 class="special-card__name">Bún Bò Huế</h3>
+              <span class="special-card__price">from $15</span>
+            </div>
+            <p class="special-card__desc">Spicy lemongrass &amp; shrimp paste beef noodle soup — deep, complex, and utterly addictive.</p>
+            <span class="special-card__badge">★ Mentioned in 43 reviews</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Goi Cuon -->
+        <article class="special-card reveal">
+          <img
+            class="special-card__img"
+            src="images/spring-rolls.jpg"
+            alt="Fresh Vietnamese spring rolls (Goi Cuon) with dipping sauce"
+            loading="lazy"
+            width="600" height="400"
+          >
+          <div class="special-card__body">
+            <div class="special-card__header">
+              <h3 class="special-card__name">Gỏi Cuốn</h3>
+              <span class="special-card__price">from $8</span>
+            </div>
+            <p class="special-card__desc">Hand-rolled fresh salad rolls with shrimp, pork, herbs, and peanut hoisin sauce. Light, fresh, perfect.</p>
+            <span class="special-card__badge">★ Customer Favourite</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Lemongrass Chicken -->
+        <article class="special-card reveal">
+          <img
+            class="special-card__img"
+            src="images/lemongrass-chicken.jpg"
+            alt="Grilled lemongrass chicken over jasmine rice"
+            loading="lazy"
+            width="600" height="400"
+          >
+          <div class="special-card__body">
+            <div class="special-card__header">
+              <h3 class="special-card__name">Lemongrass Chicken on Rice</h3>
+              <span class="special-card__price">from $15</span>
+            </div>
+            <p class="special-card__desc">Chargrilled lemongrass chicken thighs over jasmine rice — fragrant, juicy, and impossibly good.</p>
+            <span class="special-card__badge">★ Mentioned in 6 reviews</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Chicken Pho -->
+        <article class="special-card reveal">
+          <img
+            class="special-card__img"
+            src="images/chicken-pho.jpg"
+            alt="Bowl of chicken pho with herbs and noodles"
+            loading="lazy"
+            width="600" height="400"
+          >
+          <div class="special-card__body">
+            <div class="special-card__header">
+              <h3 class="special-card__name">Phở Gà</h3>
+              <span class="special-card__price">from $14</span>
+            </div>
+            <p class="special-card__desc">Clear golden chicken broth, silky rice noodles, fresh herbs. Comfort in a bowl — mentioned in 77 reviews.</p>
+            <span class="special-card__badge">★ Mentioned in 77 reviews</span>
+          </div>
+        </article>
+
+        <!-- Card 5: Vietnamese Coffee -->
+        <article class="special-card reveal">
+          <img
+            class="special-card__img"
+            src="images/vietnamese-coffee.jpg"
+            alt="Vietnamese iced coffee with condensed milk"
+            loading="lazy"
+            width="600" height="400"
+          >
+          <div class="special-card__body">
+            <div class="special-card__header">
+              <h3 class="special-card__name">Cà Phê Sữa Đá</h3>
+              <span class="special-card__price">$5</span>
+            </div>
+            <p class="special-card__desc">Vietnamese iced coffee with sweetened condensed milk. Rich, strong, and the perfect sweet finish.</p>
+            <span class="special-card__badge">★ House Favourite</span>
+          </div>
+        </article>
+
+        <!-- Card 6: Chicken Satay -->
+        <article class="special-card reveal">
+          <img
+            class="special-card__img"
+            src="images/chicken-satay.jpg"
+            alt="Grilled chicken satay skewers with peanut sauce"
+            loading="lazy"
+            width="600" height="400"
+          >
+          <div class="special-card__body">
+            <div class="special-card__header">
+              <h3 class="special-card__name">Chicken Satay</h3>
+              <span class="special-card__price">$12</span>
+            </div>
+            <p class="special-card__desc">Lemongrass-marinated chicken skewers, chargrilled and served with creamy peanut dipping sauce.</p>
+            <span class="special-card__badge">★ Mentioned in 5 reviews</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================
+     ORDER OPTIONS
+     ================================================ -->
+<section id="order" class="order section" aria-labelledby="order-heading">
+  <div class="container">
+
+    <header class="order__header">
+      <span class="eyebrow" style="color:var(--color-saffron-light)">How You'd Like It</span>
+      <h2 id="order-heading" class="section-heading section-heading--light reveal">
+        Eat Your Way
+      </h2>
+      <p class="section-sub reveal" style="margin-inline:auto;margin-top:1rem;color:rgba(255,255,255,.5);">
+        Dine with us, pick it up, or have it delivered. We make it easy.
+      </p>
+    </header>
+
+    <div class="order__grid" data-stagger>
+
+      <div class="order-card reveal">
+        <div class="order-card__icon order-card__icon--jade">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-jade-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        </div>
+        <div class="order-card__body">
+          <h3 class="order-card__title">Dine In</h3>
+          <p class="order-card__desc">Pull up a chair and let us take care of you. Casual, cosy, and always welcoming. No reservations needed for most visits.</p>
+        </div>
+        <a href="#location" class="btn btn--jade" style="font-size:.875rem;">Get Directions</a>
+      </div>
+
+      <div class="order-card reveal">
+        <div class="order-card__icon order-card__icon--saffron">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-saffron-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="order-card__body">
+          <h3 class="order-card__title">Takeout</h3>
+          <p class="order-card__desc">Call ahead or stop in. Your order will be ready and waiting. Perfect for a quick lunch or a cosy dinner at home.</p>
+        </div>
+        <a href="tel:6048733345" class="btn btn--primary" style="font-size:.875rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.73-1.74a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (604) 873-3345
+        </a>
+      </div>
+
+      <div class="order-card reveal">
+        <div class="order-card__icon order-card__icon--chili">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-chili)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="order-card__body">
+          <h3 class="order-card__title">Delivery</h3>
+          <p class="order-card__desc">Craving pho from your couch? Order through Uber Eats and we'll bring a bowl of Vietnam straight to your door.</p>
+        </div>
+        <!-- TODO: Replace with the restaurant's actual Uber Eats URL -->
+        <a href="https://www.ubereats.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="background:var(--color-chili);box-shadow:0 8px 24px rgba(192,57,43,.35);font-size:.875rem;">
+          Order on Uber Eats
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================
+     TESTIMONIALS
+     ================================================ -->
+<section id="testimonials" class="testimonials section" aria-labelledby="testimonials-heading">
+  <div class="container">
+
+    <header class="testimonials__header">
+      <span class="eyebrow">What People Are Saying</span>
+      <h2 id="testimonials-heading" class="section-heading reveal">Real Reviews, Real Love</h2>
+      <p class="section-sub reveal" style="margin-inline:auto;margin-top:1rem;">
+        Don't take our word for it — here's what our neighbours say.
+      </p>
+    </header>
+
+    <div class="testimonials__grid" data-stagger>
+
+      <article class="testimonial-card reveal">
+        <div class="testimonial-card__quote" aria-hidden="true">"</div>
+        <div class="testimonial-card__stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-card__text">
+          Was out for a walk and passed this place along the way. I could smell
+          the food from outside and decided to pop in. So glad I did — the pho
+          was incredible, and the broth was rich and flavourful.
+        </p>
+        <p class="testimonial-card__author">Darrell Young</p>
+        <p class="testimonial-card__meta">3 months ago · Google Review</p>
+      </article>
+
+      <article class="testimonial-card reveal">
+        <div class="testimonial-card__quote" aria-hidden="true">"</div>
+        <div class="testimonial-card__stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-card__text">
+          Our go-to Vietnamese place lately. The staff are usually very
+          friendly and the food is consistently great. The Bun Bo Hue is
+          absolutely the best in the city — we come back for it every time.
+        </p>
+        <p class="testimonial-card__author">Pearobearo</p>
+        <p class="testimonial-card__meta">6 months ago · Google Review</p>
+      </article>
+
+      <article class="testimonial-card reveal">
+        <div class="testimonial-card__quote" aria-hidden="true">"</div>
+        <div class="testimonial-card__stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-card__text">
+          Whenever we're on Main St, Ivy's is always on our list. Best
+          Vietnamese Phở and Vermicelli in the neighbourhood. The broth
+          is so rich and the portions are generous. Highly recommend!
+        </p>
+        <p class="testimonial-card__author">Todd Hodgins</p>
+        <p class="testimonial-card__meta">1 month ago · Google Review</p>
+      </article>
+
+    </div>
+
+    <!-- Rating summary -->
+    <div class="reveal" style="text-align:center;margin-top:3rem;">
+      <p style="font-size:var(--text-sm);color:var(--color-text-light);margin-bottom:.5rem;">Based on 397 Google reviews</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;">
+        <span style="font-family:var(--font-serif);font-size:var(--text-4xl);font-weight:600;color:var(--color-text-dark);">4.5</span>
+        <span style="color:var(--color-saffron);font-size:var(--text-xl);letter-spacing:2px;" aria-label="4.5 out of 5 stars">★★★★½</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================
+     LOCATION
+     ================================================ -->
+<section id="location" class="location section" aria-labelledby="location-heading">
+  <div class="container">
+
+    <div class="location__grid">
+
+      <!-- Info column -->
+      <div class="location__info">
+        <span class="eyebrow">Visit Us</span>
+        <h2 id="location-heading" class="section-heading location__heading reveal">
+          Come Find Us on Main Street
+        </h2>
+
+        <div class="location__items">
+
+          <div class="location__item reveal">
+            <div class="location__item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="location__item-label">Address</p>
+              <p class="location__item-value">
+                4598 Main St<br>
+                Vancouver, BC &nbsp;V5V 3R5<br>
+                <a href="https://maps.google.com/?q=4598+Main+St,+Vancouver,+BC+V5V+3R5" target="_blank" rel="noopener noreferrer">Get Directions →</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="location__item reveal">
+            <div class="location__item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.73-1.74a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <p class="location__item-label">Phone</p>
+              <p class="location__item-value">
+                <a href="tel:6048733345">(604) 873-3345</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="location__item reveal">
+            <div class="location__item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="location__item-label">Hours</p>
+              <p class="location__item-value">
+                Monday – Sunday<br>
+                <strong>10:30 AM – 9:00 PM</strong><br>
+                <span style="font-size:.85em;color:var(--color-jade);">Open every day of the week</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="location__item reveal">
+            <div class="location__item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <p class="location__item-label">Parking</p>
+              <p class="location__item-value">Free parking lot + free street parking nearby</p>
+            </div>
+          </div>
+
+        </div>
+
+        <a href="tel:6048733345" class="btn btn--outline-dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.73-1.74a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call to Order Takeout
+        </a>
+      </div>
+
+      <!-- Map column -->
+      <div class="location__map reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2603.2!2d-123.1011704!3d49.2434391!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x548674e6d6d6d6d7%3A0x0!2s4598+Main+St%2C+Vancouver%2C+BC+V5V+3R5!5e0!3m2!1sen!2sca!4v1"
+          width="100%"
+          height="440"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ivy's Kitchen Vietnamese Restaurant location map"
+        ></iframe>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+
+    <div class="footer__grid">
+
+      <!-- Brand -->
+      <div class="footer__brand">
+        <a href="#hero" class="nav__logo" aria-label="Ivy's Kitchen — back to top">
+          <span class="nav__logo-ivy">Ivy's Kitchen</span>
+          <span class="nav__logo-rest">Vietnamese Restaurant</span>
+        </a>
+        <p class="footer__tagline">
+          Authentic Vietnamese food, handcrafted with love, on Main St Vancouver
+          since the early 2000s.
+        </p>
+        <span class="footer__pride" aria-label="LGBTQ+ safe space">🏳️‍🌈 Safe Space</span>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <p class="footer__col-heading">Explore</p>
+        <ul class="footer__links" role="list">
+          <li><a href="#about"        class="footer__link">Our Story</a></li>
+          <li><a href="#menu"         class="footer__link">Full Menu</a></li>
+          <li><a href="#specials"     class="footer__link">Fan Favourites</a></li>
+          <li><a href="#testimonials" class="footer__link">Reviews</a></li>
+          <li><a href="#order"        class="footer__link">Order Online</a></li>
+          <li><a href="#location"     class="footer__link">Find Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Hours -->
+      <div>
+        <p class="footer__col-heading">Hours</p>
+        <div class="footer__hours-row">
+          <span>Mon – Sun</span>
+          <span>10:30 AM – 9 PM</span>
+        </div>
+        <p style="font-size:var(--text-xs);color:rgba(255,255,255,.3);margin-top:.5rem;">
+          Open 7 days a week, including holidays.
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="footer__col-heading">Contact</p>
+
+        <div class="footer__contact-item">
+          <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>4598 Main St<br>Vancouver, BC &nbsp;V5V 3R5</span>
+        </div>
+
+        <div class="footer__contact-item">
+          <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.73-1.74a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:6048733345">(604) 873-3345</a>
+        </div>
+
+        <div class="footer__contact-item">
+          <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Open Daily<br>10:30 AM – 9:00 PM</span>
+        </div>
+
+        <div style="margin-top:1.25rem;">
+          <a href="https://www.ubereats.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="font-size:.8rem;padding:.6rem 1.25rem;">
+            Order on Uber Eats
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer__bottom">
+      <p>&copy; <span class="js-year"></span> Ivy's Kitchen Vietnamese Restaurant. All rights reserved.</p>
+      <p>4598 Main St, Vancouver BC &nbsp;·&nbsp; (604) 873-3345</p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- Scripts (deferred) -->
+<script src="js/main.js"      defer></script>
+<script src="js/animations.js" defer></script>
+<script src="js/menu.js"       defer></script>
+
+<!-- Show the nav Order Now button once scrolled past hero (tiny inline script) -->
+<script>
+  (function(){
+    var btn = document.getElementById('nav-order-btn');
+    var hero = document.getElementById('hero');
+    if(!btn || !hero) return;
+    var obs = new IntersectionObserver(function(entries){
+      btn.style.display = entries[0].isIntersecting ? 'none' : 'inline-flex';
+    }, {threshold:0});
+    obs.observe(hero);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+/* ===================================================
+   IVY'S KITCHEN — MENU SECTION STYLES
+   =================================================== */
+
+/* ===========================
+   MENU SECTION WRAPPER
+   =========================== */
+.menu-section {
+  background: var(--color-cream);
+  padding-block: var(--section-py);
+}
+
+.menu-section__header {
+  text-align: center;
+  margin-bottom: var(--space-10);
+}
+.menu-section__header .section-sub {
+  margin-inline: auto;
+  margin-top: var(--space-4);
+}
+
+/* ===========================
+   TAB BAR
+   =========================== */
+.menu__tabs-wrap {
+  position: relative;
+  margin-bottom: var(--space-8);
+}
+
+/* Fade-out scroll hint on the right edge */
+.menu__tabs-wrap::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 48px;
+  background: linear-gradient(to right, transparent, var(--color-cream));
+  pointer-events: none;
+}
+@media (min-width: 1024px) { .menu__tabs-wrap::after { display: none; } }
+
+.menu__tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: var(--space-2);
+}
+.menu__tabs::-webkit-scrollbar { display: none; }
+
+@media (min-width: 1024px) {
+  .menu__tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: center;
+    gap: var(--space-2) var(--space-2);
+  }
+}
+
+.menu__tab {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-mid);
+  background: var(--color-cream-dark);
+  border: 1.5px solid transparent;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+.menu__tab:hover {
+  color: var(--color-saffron);
+  border-color: rgba(212,130,10,0.3);
+  background: rgba(212,130,10,0.05);
+}
+.menu__tab[aria-selected="true"] {
+  background: var(--color-saffron);
+  color: var(--color-white);
+  border-color: var(--color-saffron);
+  font-weight: 600;
+  box-shadow: var(--shadow-saffron);
+}
+
+/* Season Special gets a gradient when active */
+.menu__tab--special[aria-selected="true"] {
+  background: linear-gradient(135deg, var(--color-saffron), var(--color-saffron-light));
+}
+
+/* ===========================
+   MOBILE SELECT FALLBACK
+   =========================== */
+.menu__select-wrap { display: none; }
+
+@media (max-width: 639px) {
+  .menu__tabs-wrap  { display: none; }
+  .menu__select-wrap { display: block; margin-bottom: var(--space-8); }
+}
+
+.menu__select {
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-saffron-dim);
+  background: var(--color-cream-dark);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--color-text-dark);
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d4820a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px;
+  padding-right: 2.5rem;
+}
+.menu__select:focus {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 2px;
+}
+
+/* ===========================
+   TAB PANELS
+   =========================== */
+.menu__panel[hidden] { display: none; }
+
+/* ===========================
+   MENU GRID
+   =========================== */
+.menu__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+@media (min-width: 640px)  { .menu__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .menu__grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ===========================
+   DISH CARD
+   =========================== */
+.dish-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-5) var(--space-4) var(--space-6);
+  border-left: 3px solid var(--color-saffron);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  position: relative;
+}
+.dish-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-left-color: var(--color-saffron-light);
+}
+
+/* Season special variant */
+.dish-card--special {
+  background: linear-gradient(135deg, #fffbf2, var(--color-cream));
+  border-left-color: var(--color-saffron-light);
+}
+.dish-card--special::after {
+  content: '✦';
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-4);
+  color: var(--color-saffron);
+  font-size: var(--text-base);
+  opacity: 0.5;
+}
+
+/* Vegetarian variant */
+.dish-card--veg { border-left-color: var(--color-jade); }
+.dish-card--veg:hover { border-left-color: var(--color-jade-light); }
+
+.dish-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.dish-card__name {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text-dark);
+  line-height: 1.3;
+}
+
+.dish-card__price {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-saffron);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dish-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+  line-height: 1.65;
+  margin-bottom: var(--space-3);
+}
+
+/* Tags */
+.dish-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.tag--popular { background: rgba(212,130,10,0.12); color: var(--color-saffron);   }
+.tag--spicy   { background: rgba(192,57,43,0.12);  color: var(--color-chili);     }
+.tag--veg     { background: rgba(45,125,90,0.13);  color: var(--color-jade);      }
+.tag--new     { background: rgba(45,125,90,0.15);  color: var(--color-jade-light);}
+.tag--special { background: rgba(212,130,10,0.18); color: var(--color-saffron);   }
